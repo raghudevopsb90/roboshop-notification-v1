@@ -7,7 +7,8 @@ run:
 	python app.py
 
 docker-build:
-	docker build -t roboshop-notification .
+	docker build -t 633788536644.dkr.ecr.us-east-1.amazonaws.com/notification .
+	docker push 633788536644.dkr.ecr.us-east-1.amazonaws.com/notification
 
 package-lambda:
 	mkdir -p dist
