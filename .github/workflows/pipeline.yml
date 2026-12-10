@@ -41,11 +41,23 @@ jobs:
 
       - name: Run unit tests
         run: |
-          if find . -name 'test_*.py' -o -name '*_test.py' | grep -q .; then
-            .venv/bin/python -m unittest discover
-          else
+          tests=$(find . -path ./.venv -prune -o -type f \( -name 'test_*.py' -o -name '*_test.py' \) -print)
+          if [ -z "$tests" ]; then
             echo "No unit tests found. Skipping."
+            exit 0
           fi
+          set +e
+          .venv/bin/python -m unittest discover
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            exit 0
+          fi
+          if [ "$status" -eq 5 ]; then
+            echo "No unit tests ran. Continuing."
+            exit 0
+          fi
+          exit "$status"
 
   build-image:
     name: Build docker image
