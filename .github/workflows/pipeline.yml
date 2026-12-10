@@ -17,17 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements.txt
 
       - name: Compile if needed
         run: |
           echo "Notification is Python. No compile step is required."
-          python -m compileall -q .
+          .venv/bin/python -m compileall -q .
 
   unit-tests:
     name: Unit tests
@@ -36,17 +34,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements.txt
 
       - name: Run unit tests
         run: |
           if find . -name 'test_*.py' -o -name '*_test.py' | grep -q .; then
-            python -m unittest discover
+            .venv/bin/python -m unittest discover
           else
             echo "No unit tests found. Skipping."
           fi
