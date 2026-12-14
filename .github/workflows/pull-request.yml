@@ -1,0 +1,15 @@
+name: pull-request
+
+on:
+  pull_request:
+    types: [opened]
+    branches:
+      - main
+
+jobs:
+  checks:
+    uses: raghudevopsb90/github-actions-resue/.github/workflows/pipeline.yml@main
+    with:
+      component: notification
+      language: python
+      release: false
